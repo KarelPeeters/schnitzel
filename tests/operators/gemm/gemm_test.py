@@ -27,10 +27,7 @@ def main():
 
     sim.run()
 
-    result = sim.read_data(sim.get_symbols()["result"], 8)
-    # dereference result pointer
-    result_data = int(np.frombuffer(result, dtype=np.int32)[1])
-    result = sim.read_data(result_data, c.nbytes)
+    result = sim.read_data(sim.get_symbols()["result_data"], c.nbytes)
     result = np.frombuffer(result, dtype=np.int32).reshape(c.shape)
 
     if np.array_equal(result, c):
